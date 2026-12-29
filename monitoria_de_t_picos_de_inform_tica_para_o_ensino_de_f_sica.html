@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoria de Tópicos de Informática para o Ensino de Física | UTFPR</title>
+  <meta name="description" content="Página institucional da Monitoria de Tópicos de Informática para o Ensino de Física — UTFPR Campus Curitiba." />
+
+  <!-- ===================================================================== -->
+  <!-- ESTILOS CSS EMBUTIDOS (Arquivo único, pronto para GitHub Pages)       -->
+  <!-- ===================================================================== -->
+  <style>
+    /* Variáveis de cor e tipografia (Paleta Institucional UTFPR) */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --navy-dark: #0f172a;
+      --navy-mid: #1e293b;
+      --amber: #f59e0b;
+      --amber-hover: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #cbd5e1;
+      --border-color: #e2e8f0;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --max-width: 1080px;
+    }
+
+    /* Reset básico e rolagem suave */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ===================================================================== */
+    /* 1. CABEÇALHO INSTITUCIONAL                                            */
+    /* ===================================================================== */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--amber);
+      padding: 2.75rem 0 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background-color: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--amber);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .header-title {
+      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .header-subtitle {
+      margin-top: 0.75rem;
+      font-size: 1rem;
+      color: var(--text-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.9rem;
+    }
+
+    .header-subtitle strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .header-dot {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--amber);
+      color: var(--navy-dark);
+      border: 1px solid var(--amber);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--amber-hover);
+      border-color: var(--amber-hover);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      border-color: var(--amber);
+    }
+
+    /* ===================================================================== */
+    /* ESTRUTURA PRINCIPAL E TÍTULOS DE SEÇÃO                                */
+    /* ===================================================================== */
+    main {
+      flex: 1;
+      padding: 2.75rem 0 3.5rem;
+    }
+
+    .section {
+      margin-bottom: 3rem;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-bar {
+      width: 6px;
+      height: 28px;
+      border-radius: 999px;
+      background-color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+      font-weight: 800;
+      color: var(--navy-dark);
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      margin-top: -0.75rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* ===================================================================== */
+    /* 2. CARDS DOS MÓDULOS / TÓPICOS DA MONITORIA                           */
+    /* ===================================================================== */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .module-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(245, 158, 11, 0.65);
+    }
+
+    .module-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background-color: var(--navy-dark);
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .module-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 0.55rem;
+    }
+
+    .module-text {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .module-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      color: var(--navy-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .module-link:hover {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: var(--navy-dark);
+    }
+
+    /* ===================================================================== */
+    /* 3. HORÁRIOS E ATENDIMENTO                                             */
+    /* ===================================================================== */
+    .schedule-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 560px;
+    }
+
+    thead {
+      background-color: var(--navy-dark);
+      color: #ffffff;
+    }
+
+    th {
+      padding: 0.95rem 1.25rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      padding: 1rem 1.25rem;
+      font-size: 0.94rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: var(--bg-page);
+    }
+
+    .badge-mode {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-presencial {
+      background-color: #e2e8f0;
+      color: var(--navy-dark);
+    }
+
+    .badge-online {
+      background-color: var(--amber-soft);
+      color: var(--amber-hover);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .online-link {
+      color: var(--amber-hover);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .online-link:hover {
+      color: var(--navy-dark);
+    }
+
+    /* ===================================================================== */
+    /* 4. FERRAMENTAS E LINKS ÚTEIS                                          */
+    /* ===================================================================== */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .tool-item:hover {
+      border-color: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    .tool-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .tool-name span {
+      color: var(--amber-hover);
+      font-size: 1rem;
+    }
+
+    .tool-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ===================================================================== */
+    /* 5. RODAPÉ INSTITUCIONAL                                               */
+    /* ===================================================================== */
+    .site-footer {
+      background-color: var(--navy-dark);
+      color: var(--text-light);
+      border-top: 1px solid var(--navy-mid);
+      padding: 2rem 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+
+    .footer-info p + p {
+      margin-top: 0.35rem;
+    }
+
+    .footer-link {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsividade para telas médias e grandes */
+    @media (min-width: 768px) {
+      .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .header-content {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .footer-grid {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .footer-meta {
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 1. CABEÇALHO INSTITUCIONAL                                            -->
+  <!-- ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-content">
+      <div>
+        <!-- EDITE AQUI O SEMESTRE ATUAL (Ex.: 2026/02, 2027/01...) -->
+        <div class="header-badge">
+          Monitoria Acadêmica &bull; Semestre 2026/02
+        </div>
+
+        <h1 class="header-title">
+          Monitoria de Tópicos de Informática para o Ensino de Física
+        </h1>
+
+        <div class="header-subtitle">
+          <span>Monitor: <strong>Vinícius Ferreira da Silva</strong></span>
+          <span class="header-dot">&bull;</span>
+          <span>Universidade Tecnológica Federal do Paraná (UTFPR) | Campus Curitiba</span>
+        </div>
+      </div>
+
+      <!-- Botões de ação rápida -->
+      <div class="header-actions">
+        <a href="#modulos" class="btn btn-primary">
+          Ver Materiais
+        </a>
+        <a href="#horarios" class="btn btn-outline-light">
+          Horários de Atendimento
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =================================================================== -->
+    <!-- 2. SEÇÃO DE MÓDULOS / TÓPICOS DA MONITORIA                          -->
+    <!-- =================================================================== -->
+    <section id="modulos" class="section" aria-labelledby="titulo-modulos">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <h2 id="titulo-modulos" class="section-title">Módulos e Tópicos da Monitoria</h2>
+      </div>
+      <p class="section-desc">
+        Acesse os materiais de apoio, roteiros práticos e listas organizadas por eixo da disciplina.
+      </p>
+
+      <div class="modules-grid">
+        <!-- Card 1: Lógica e Programação Aplicada -->
+        <article class="module-card">
+          <div>
+            <div class="module-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="module-title">Lógica e Programação Aplicada</h3>
+            <p class="module-text">
+              Algoritmos, Python/C e scripts simples para automação de cálculos físicos, equações numéricas e simulações básicas.
+            </p>
+          </div>
+          <!-- SUBSTITUA O href="#" ABAIXO PELO LINK DO GOOGLE DRIVE OU REPOSITÓRIO GITHUB -->
+          <a href="#" target="_blank" rel="noopener noreferrer" class="module-link">
+            Acessar Códigos e Guias &rarr;
+          </a>
+        </article>
+
+        <!-- Card 2: Planilhas e Análise de Dados -->
+        <article class="module-card">
+          <div>
+            <div class="module-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <h3 class="module-title">Planilhas e Análise de Dados</h3>
+            <p class="module-text">
+              Tratamento de dados experimentais, construção de gráficos, ajuste de curvas (linearização) e propagação de erros no Excel/LibreOffice Calc.
+            </p>
+          </div>
+          <!-- SUBSTITUA O href="#" ABAIXO PELO LINK DO GOOGLE DRIVE COM AS PLANILHAS-MODELO -->
+          <a href="#" target="_blank" rel="noopener noreferrer" class="module-link">
+            Acessar Planilhas e Modelos &rarr;
+          </a>
+        </article>
+
+        <!-- Card 3: Simulações e Recursos Digitais -->
+        <article class="module-card">
+          <div>
+            <div class="module-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3 class="module-title">Simulações e Recursos Digitais</h3>
+            <p class="module-text">
+              Uso de softwares educacionais, simulações interativas (como PhET e Tracker) e ferramentas web voltadas ao ensino de Física.
+            </p>
+          </div>
+          <!-- SUBSTITUA O href="#" ABAIXO PELO LINK DA PASTA DE TUTORIAIS OU SITE DE APOIO -->
+          <a href="#" target="_blank" rel="noopener noreferrer" class="module-link">
+            Explorar Recursos Digitais &rarr;
+          </a>
+        </article>
+
+        <!-- Card 4: Atividades Práticas e Avaliações -->
+        <article class="module-card">
+          <div>
+            <div class="module-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+            <h3 class="module-title">Atividades Práticas e Avaliações</h3>
+            <p class="module-text">
+              Listas de exercícios, roteiros guiados de laboratório computacional, gabaritos comentados e links para entrega ou dúvidas.
+            </p>
+          </div>
+          <!-- SUBSTITUA O href="#" ABAIXO PELO LINK DO GOOGLE FORMS, MOODLE OU GOOGLE DRIVE -->
+          <a href="#" target="_blank" rel="noopener noreferrer" class="module-link">
+            Abrir Listas e Entregas &rarr;
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. SEÇÃO DE HORÁRIOS E ATENDIMENTO                                  -->
+    <!-- =================================================================== -->
+    <section id="horarios" class="section" aria-labelledby="titulo-horarios">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <h2 id="titulo-horarios" class="section-title">Horários e Atendimento</h2>
+      </div>
+      <p class="section-desc">
+        Confira os horários de plantão presencial em laboratório e de atendimento remoto.
+      </p>
+
+      <div class="schedule-card">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Dia da Semana</th>
+                <th>Horário</th>
+                <th>Modalidade</th>
+                <th>Sala / Laboratório / Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- EDITE OS DIAS, HORÁRIOS E SALA/LABORATÓRIO ABAIXO -->
+              <tr>
+                <td><strong>Segunda-feira</strong></td>
+                <td>14h00 &ndash; 15h40</td>
+                <td><span class="badge-mode badge-presencial">Presencial</span></td>
+                <td>Laboratório de Informática &mdash; Sala CN-XXX <!-- Substitua pela sala real --></td>
+              </tr>
+              <tr>
+                <td><strong>Quarta-feira</strong></td>
+                <td>10h20 &ndash; 12h00</td>
+                <td><span class="badge-mode badge-presencial">Presencial</span></td>
+                <td>Laboratório de Informática &mdash; Sala CN-XXX <!-- Substitua pela sala real --></td>
+              </tr>
+              <tr>
+                <td><strong>Sexta-feira</strong></td>
+                <td>16h00 &ndash; 17h30</td>
+                <td><span class="badge-mode badge-online">Online</span></td>
+                <td>
+                  <!-- SUBSTITUA O href="#" PELO LINK DA SALA DO GOOGLE MEET OU TEAMS -->
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="online-link">
+                    Acessar sala virtual (Meet / Teams)
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. SEÇÃO DE FERRAMENTAS E LINKS ÚTEIS                               -->
+    <!-- =================================================================== -->
+    <section id="ferramentas" class="section" aria-labelledby="titulo-ferramentas">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <h2 id="titulo-ferramentas" class="section-title">Ferramentas e Links Úteis</h2>
+      </div>
+      <p class="section-desc">
+        Softwares livres e plataformas recomendadas para acompanhar as atividades da disciplina.
+      </p>
+
+      <div class="tools-grid">
+        <!-- Link 1: Python / Google Colab -->
+        <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="tool-item">
+          <div class="tool-name">Python / Google Colab <span>&nearr;</span></div>
+          <p class="tool-desc">Ambiente online gratuito para escrever e rodar scripts em Python direto no navegador.</p>
+        </a>
+
+        <!-- Link 2: LibreOffice Calc -->
+        <a href="https://pt-br.libreoffice.org/" target="_blank" rel="noopener noreferrer" class="tool-item">
+          <div class="tool-name">LibreOffice Calc <span>&nearr;</span></div>
+          <p class="tool-desc">Planilha eletrônica livre e gratuita para tabelas, gráficos e análise de dados.</p>
+        </a>
+
+        <!-- Link 3: Simulações PhET -->
+        <a href="https://phet.colorado.edu/pt_BR/" target="_blank" rel="noopener noreferrer" class="tool-item">
+          <div class="tool-name">PhET Interactive <span>&nearr;</span></div>
+          <p class="tool-desc">Simulações interativas gratuitas de Física para estudo e prática docente.</p>
+        </a>
+
+        <!-- Link 4: Repositório GitHub da Monitoria (SUBSTITUA PELO SEU LINK) -->
+        <a href="#" target="_blank" rel="noopener noreferrer" class="tool-item">
+          <div class="tool-name">Repositório no GitHub <span>&nearr;</span></div>
+          <p class="tool-desc">Códigos de exemplo, roteiros e histórico de atualizações da monitoria.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 5. RODAPÉ INSTITUCIONAL                                               -->
+  <!-- ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-info">
+        <p>
+          <strong>Monitoria de Tópicos de Informática para o Ensino de Física</strong> &mdash; Vinícius Ferreira da Silva
+        </p>
+        <p>
+          E-mail para dúvidas:
+          <!-- SUBSTITUA O E-MAIL ABAIXO PELO SEU E-MAIL INSTITUCIONAL -->
+          <a href="mailto:seu.email@alunos.utfpr.edu.br" class="footer-link">
+            seu.email@alunos.utfpr.edu.br
+          </a>
+        </p>
+      </div>
+
+      <div class="footer-meta">
+        <p>Av. Sete de Setembro, 3165, Rebouças | Curitiba/PR</p>
+        <p>
+          Conteúdo licenciado sob
+          <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer" class="footer-link">
+            CC BY 4.0
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
